@@ -8,7 +8,17 @@ An English-language food diary and meal planner for everyday weight management. 
 - Server-side AI photo analysis in `worker/index.js`
 - Build script in `scripts/build.mjs` that bundles the interface into a Cloudflare Worker entry point
 
-The interface can be opened directly from `dist/index.html` for a local preview. Photo analysis requires the Worker and an OpenAI API key. Run `node scripts/build.mjs` to generate `dist/server/index.js` for a Worker deployment. Set `OPENAI_API_KEY` as a server-side secret in the deployment environment; see `.env.example` for the variable name. Never put a real key in browser code or commit it to Git.
+## Run locally
+
+Install Node.js 20 or newer. No package installation is needed.
+
+```sh
+npm start
+```
+
+Open `http://127.0.0.1:3000`. The start command builds the Worker and serves the complete site locally. Manual meal logging works without an API key. To enable photo estimates, set `OPENAI_API_KEY` in the server environment before starting; see `.env.example` for the variable name. Never put a real key in browser code or commit it to Git.
+
+`npm run build` generates `dist/server/index.js` for a Worker deployment. The generated file is ignored by Git. The interface can also be opened from `dist/index.html` for a static preview, but the AI endpoint needs the Worker/server.
 
 ## Data and limitations
 
